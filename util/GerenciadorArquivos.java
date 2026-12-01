@@ -12,21 +12,19 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import modelo.Financiamento;
 
-// grava e le os financiamentos em arquivos (aula 8)
+// grava e le os financiamentos em arquivos
 public class GerenciadorArquivos {
-
-    // ---------- arquivo de texto ----------
 
     // grava uma linha de texto para cada financiamento
     public static void salvarTexto(ArrayList<Financiamento> financiamentos, String nomeArquivo) {
         // try-with-resources: o arquivo e fechado automaticamente no final
         try (PrintWriter arquivo = new PrintWriter(new FileWriter(nomeArquivo))) {
-            for (Financiamento f : financiamentos) {
-                arquivo.println(f.gerarLinhaTexto());
+            for (Financiamento fin : financiamentos) {
+                arquivo.println(fin.gerarLinhaTexto());
             }
             System.out.println("Arquivo de texto gravado: " + nomeArquivo);
-        } catch (IOException e) {
-            System.out.println("Erro ao gravar o arquivo de texto: " + e.getMessage());
+        } catch (IOException ioe) {
+            System.out.println("Erro ao gravar o arquivo de texto: " + ioe.getMessage());
         }
     }
 
@@ -40,29 +38,31 @@ public class GerenciadorArquivos {
                 System.out.println(linha);
                 linha = arquivo.readLine();
             }
-        } catch (IOException e) {
-            System.out.println("Erro ao ler o arquivo de texto: " + e.getMessage());
+        } catch (IOException ioe) {
+            System.out.println("Erro ao ler o arquivo de texto: " + ioe.getMessage());
         }
     }
 
-    // ---------- arquivo serializado ----------
+    // arquivo serializado
 
     // grava a lista inteira de objetos em um arquivo binario
     public static void salvarSerializado(ArrayList<Financiamento> financiamentos, String nomeArquivo) {
         try (ObjectOutputStream arquivo = new ObjectOutputStream(new FileOutputStream(nomeArquivo))) {
             arquivo.writeObject(financiamentos);
-            System.out.println("Arquivo serializado gravado: " + nomeArquivo);
-        } catch (IOException e) {
-            System.out.println("Erro ao gravar o arquivo serializado: " + e.getMessage());
+            System.out.println("Arquivo gravado: " + nomeArquivo);
+        } catch (IOException ioe) {
+            System.out.println("Erro ao gravar o arquivo: " + ioe.getMessage());
         }
     }
 
     // le a lista de objetos de volta do arquivo binario
+    
+    @SuppressWarnings("unchecked")
     public static ArrayList<Financiamento> lerSerializado(String nomeArquivo) {
         ArrayList<Financiamento> financiamentos = new ArrayList<Financiamento>();
 
         try (ObjectInputStream arquivo = new ObjectInputStream(new FileInputStream(nomeArquivo))) {
-            // readObject() devolve um Object, entao convertemos (cast) para a lista
+            // readObject() devolve um Object, entao convertemos para a lista
             financiamentos = (ArrayList<Financiamento>) arquivo.readObject();
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Erro ao ler o arquivo serializado: " + e.getMessage());
