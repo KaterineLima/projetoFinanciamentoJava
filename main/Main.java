@@ -34,7 +34,7 @@ public class Main {
         int numero = 1;
 
         for (Financiamento f : financiamentos) {            
-            System.out.println("꒷꒦꒷꒦꒷꒦꒷꒦꒷꒷꒦꒷꒦꒷꒦꒷꒦꒷꒷꒦꒷꒦꒷꒦꒷꒦꒷");
+            System.out.println("-----------------------------------------------");
             System.out.println();
             System.out.println("Financiamento " + numero + ": " );
             f.mostrarDados();
@@ -43,14 +43,14 @@ public class Main {
             numero++;
         }
 
-        System.out.println("꒷꒦꒷꒦꒷꒦꒷꒦꒷꒷꒦꒷꒦꒷꒦꒷꒦꒷꒷꒦꒷꒦꒷꒦꒷꒦꒷");
+        System.out.println("-----------------------------------------------");
         System.out.println();
         System.out.printf("Soma dos valores dos imoveis: R$ %.2f%n", somaValoresImoveis);
         System.out.printf("Soma dos valores dos financiamentos: R$ %.2f%n", somaValoresFinanciamentos);
         System.out.println();
 
         // ---------- arquivo de texto: grava e depois le ----------
-        System.out.println("꒷꒦꒷꒦꒷꒦꒷꒦꒷꒷꒦꒷꒦꒷꒦꒷꒦꒷꒷꒦꒷꒦꒷꒦꒷꒦꒷");
+        System.out.println("-----------------------------------------------");
         System.out.println();
         GerenciadorArquivos.salvarTexto(financiamentos, "financiamentos.txt");
         System.out.println("Conteudo lido do arquivo de texto:");
